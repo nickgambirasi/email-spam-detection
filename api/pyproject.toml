@@ -12,6 +12,9 @@ dependencies = [
     "sqlalchemy>=2.1.10",
 ]
 
+[project.scripts]
+seed-db="scripts.seed:main"
+
 [tool.fastapi]
 entrypoint="api:app"
 
