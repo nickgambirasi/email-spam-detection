@@ -6,6 +6,7 @@ readme = "README.md"
 
 requires-python = ">=3.14"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "fastapi[standard]>=0.167.0",
     "scikit-learn==1.9.1",
     "sqlalchemy>=2.1.10",
