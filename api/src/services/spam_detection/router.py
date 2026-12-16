@@ -7,7 +7,7 @@ from .utils.preprocessing import remove_punctuation, remove_whitespace, convert_
 
 router = APIRouter()
 
-@router.get("/predict")
+@router.post("/predict")
 def predict(data: ForInference):
     message_content = data.body
     for f in [remove_punctuation, remove_whitespace, convert_to_lowercase]:
