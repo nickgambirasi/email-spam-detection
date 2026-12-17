@@ -23,6 +23,7 @@ def main():
         "n_send",
         action="store",
         type=int,
+        nargs="?",
         default=0,
         help="number of emails to initially mark as sent"
     )
