@@ -13,6 +13,10 @@ from .schemas import Message
 
 router = APIRouter()
 
+@router.get("/", response_model=list[MessageRetrieve])
+def get_messages(db: Annotated[Session, Depends(get_session)]):
+    return db.query(Message).where(Message.sent_at != None).all()
+
 @router.post("/", response_model=MessageRetrieve)
 def create_message(message: MessageCreate, db: Annotated[Session, Depends(get_session)]):
     created_message = Message(**message.model_dump())
@@ -24,13 +28,14 @@ def create_message(message: MessageCreate, db: Annotated[Session, Depends(get_se
 
 @router.post("/simulate-send", response_model=MessageRetrieve)
 def simulate_message_send(db: Annotated[Session, Depends(get_session)]):
-    message_to_send = db.query(Message).where(Message.sent_at != None).order_by(func.random()).first()
+    message_to_send = db.query(Message).where(Message.sent_at == None).order_by(func.random()).first()
     if message_to_send is None:
         raise HTTPException(status_code=500, detail="No unsent messages found")
-    r = requests.get("http://localhost:8000/detect-spam/predict", json={"body": message_to_send.body})
+    r = requests.post("http://127.0.0.1/detect-spam/predict", json={"body": message_to_send.body})
     if r.ok:
         json = r.json()
         message_to_send.is_spam = json.get("is_spam")
+    message_to_send.sent_at = func.now()
     db.commit()
     db.refresh(message_to_send)
     return message_to_send
