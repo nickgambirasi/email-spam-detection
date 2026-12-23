@@ -5,7 +5,7 @@ import { apiUrl } from "./utils";
 
 export async function sendMessage() {
   await fetch(
-    `${apiUrl}/message/simulate-send`,
+    `${apiUrl}/messages/simulate-send`,
     { method: "POST" }
   ).then( response => { 
     if (!response.ok) {
